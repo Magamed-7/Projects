@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZarByte — Projects</title>
+<meta name="description" content="ZarByte: apps, websites and backends that actually work. Projects, stack and team.">
+<meta property="og:title" content="ZarByte — Projects">
+<meta property="og:description" content="Apps, websites and backends that actually work.">
+<meta property="og:image" content="assets/cover-korvon.jpg">
+<meta name="theme-color" content="#06150f">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#hero" aria-label="ZarByte">
+    <img src="assets/logo.png" alt="" width="40" height="40"><span>Zar<b>Byte</b></span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#projects" data-i18n="nav.projects"></a>
+    <a href="#stack" data-i18n="nav.stack"></a>
+    <a href="#team" data-i18n="nav.team"></a>
+    <a href="#contact" data-i18n="nav.contact"></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="ru">RU</button>
+    <button data-lang="en">EN</button>
+    <button data-lang="tg">TJ</button>
+  </div>
+</header>
+
+<main>
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+      <h1 data-i18n-html="hero.title"></h1>
+      <p class="lead" data-i18n="hero.lead"></p>
+      <div class="cta-row">
+        <a class="btn" href="#projects" data-i18n="hero.cta1"></a>
+        <a class="btn ghost" href="#contact" data-i18n="hero.cta2"></a>
+      </div>
+      <ul class="facts">
+        <li><b>Node.js · Python</b><span data-i18n="hero.f1"></span></li>
+        <li><b>Flutter · Web</b><span data-i18n="hero.f2"></span></li>
+        <li><b>Real-time</b><span data-i18n="hero.f3"></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section class="sec" id="projects">
+    <div class="wrap">
+      <h2 data-i18n="projects.title"></h2>
+      <p class="sub" data-i18n="projects.sub"></p>
+      <div class="projects" id="projectList"></div>
+    </div>
+  </section>
+
+  <!-- ===== STACK ===== -->
+  <section class="sec alt" id="stack">
+    <div class="wrap">
+      <h2 data-i18n="stack.title"></h2>
+      <p class="sub" data-i18n="stack.sub"></p>
+      <div class="stack" id="stackList"></div>
+    </div>
+  </section>
+
+  <!-- ===== HOW WE WORK ===== -->
+  <section class="sec" id="process">
+    <div class="wrap">
+      <h2 data-i18n="process.title"></h2>
+      <ol class="steps" id="stepList"></ol>
+    </div>
+  </section>
+
+  <!-- ===== TEAM ===== -->
+  <section class="sec alt" id="team">
+    <div class="wrap">
+      <h2 data-i18n="team.title"></h2>
+      <p class="sub" data-i18n="team.sub"></p>
+      <div class="team" id="teamList"></div>
+      <p class="note" data-i18n="team.note"></p>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="sec" id="contact">
+    <div class="wrap contact">
+      <div>
+        <h2 data-i18n="contact.title"></h2>
+        <p class="sub" data-i18n="contact.sub"></p>
+      </div>
+      <div class="links">
+        <a class="btn" href="https://instagram.com/zarbtech" target="_blank" rel="noopener" data-i18n="contact.ig"></a>
+        <a class="btn ghost" href="https://github.com/Magamed-7" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© <span id="year"></span> ZarByte</span>
+    <span data-i18n="foot.note"></span>
+  </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
