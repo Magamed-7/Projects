@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://magamed-7.github.io/Projects/sitemap.xml

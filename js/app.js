@@ -1,80 +1,72 @@
-/* ZarByte portfolio — переключение языка, отрисовка проектов, стека, команды. Без зависимостей. */
+/* Главная страница ZarByte: отрисовка секций из i18n.js */
 (function () {
-  const LANGS = ['ru', 'en', 'tg'];
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-  function detect() {
-    const q = new URLSearchParams(location.search).get('lang');
-    if (LANGS.includes(q)) return q;
-    const saved = localStorage.getItem('zb-lang');
-    if (LANGS.includes(saved)) return saved;
-    const n = (navigator.language || 'en').toLowerCase();
-    if (n.startsWith('ru')) return 'ru';
-    if (n.startsWith('tg') || n.startsWith('tj')) return 'tg';
-    return 'en';
+  function metrics(p) {
+    return `<ul class="metrics">${p.metrics.map(([n, k]) => `<li><b>${esc(n)}</b><span>${esc(T('metric.' + k))}</span></li>`).join('')}</ul>`;
   }
+  const chips = list => `<div class="chips">${list.map(s => `<span>${esc(s)}</span>`).join('')}</div>`;
+  const href = id => `case.html?p=${id}&lang=${LANG}`;
 
-  function render(lang) {
-    const T = I18N[lang];
-    document.documentElement.lang = lang;
-    document.title = lang === 'ru' ? 'ZarByte — Проекты' : lang === 'tg' ? 'ZarByte — Лоиҳаҳо' : 'ZarByte — Projects';
+  function render() {
+    // факты
+    $('#facts').innerHTML = T('facts').map(([n, t]) => `<li><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join('');
 
-    $$('[data-i18n]').forEach(el => { el.textContent = T[el.dataset.i18n] || ''; });
-    $$('[data-i18n-html]').forEach(el => { el.innerHTML = T[el.dataset.i18nHtml] || ''; });
-    $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
-
-    // проекты
-    $('#projectList').innerHTML = PROJECTS.map((p, i) => {
-      const k = 'items.' + p.id + '.';
-      const features = T[k + 'f'].map(f => `<li>${esc(f)}</li>`).join('');
-      const note = T[k + 'note'] ? `<p class="pnote">${esc(T[k + 'note'])}</p>` : '';
-      const links = (p.links || []).map(l => `<a class="btn ghost sm" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');
+    // избранные проекты
+    $('#featured').innerHTML = PROJECTS.filter(p => p.featured).map((p, i) => {
+      const c = T('cases')[p.id];
       return `<article class="project reveal${i % 2 ? ' flip' : ''}">
-        <div class="cover"><img src="${p.cover}" alt="${esc(T[k + 'name'])}" loading="lazy"></div>
-        <div class="body">
-          <div class="meta"><span class="tag">${esc(T[k + 'tag'])}</span><span class="status">${esc(T[k + 'status'])}</span></div>
-          <h3>${esc(T[k + 'name'])}</h3>
-          <p>${esc(T[k + 'desc'])}</p>
-          <h4>${esc(T['projects.features'])}</h4>
-          <ul class="feat">${features}</ul>
-          <h4>${esc(T['projects.stack'])}</h4>
-          <div class="chips">${p.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
-          ${links ? `<div class="plinks">${links}</div>` : ''}
-          ${note}
+        <a class="shot" href="${href(p.id)}" tabindex="-1" aria-hidden="true">${frame(p.cover, c.title.toLowerCase() + ' · local build', c.title, i > 0)}</a>
+        <div class="info">
+          <div class="tags"><span class="tag">${esc(c.industry)}</span><span class="status">${esc(c.status)}</span></div>
+          <h3><a href="${href(p.id)}">${esc(c.title)}</a></h3>
+          <p class="psub">${esc(c.sub)}</p>
+          <p class="psum">${esc(c.summary)}</p>
+          ${metrics(p)}
+          ${chips(p.stack.slice(0, 8))}
+          <a class="more-link" href="${href(p.id)}">${esc(T('projects.open'))}</a>
         </div>
       </article>`;
     }).join('');
 
+    // компактные проекты
+    $('#more').innerHTML = PROJECTS.filter(p => !p.featured).map(p => {
+      const c = T('cases')[p.id];
+      return `<article class="compact reveal">
+        <div class="cshot">${frame(p.cover, c.title.toLowerCase() + ' · local build', c.title)}</div>
+        <div class="cinfo">
+          <div class="tags"><span class="tag">${esc(c.industry)}</span><span class="status">${esc(c.status)}</span></div>
+          <h3>${esc(c.title)}</h3>
+          <p class="psum">${esc(c.summary)}</p>
+          ${chips(p.stack)}
+        </div>
+      </article>`;
+    }).join('');
+
+    // услуги
+    $('#serviceList').innerHTML = T('services').map(([h, t], i) => `<div class="card reveal"><div class="num">0${i + 1}</div><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('');
+
     // стек
-    $('#stackList').innerHTML = STACK.map(g => `<div class="sgroup reveal"><h3>${esc(T['stack.' + g.key])}</h3>
-      <div class="chips">${g.items.map(s => `<span>${esc(s)}</span>`).join('')}</div></div>`).join('');
+    $('#stackList').innerHTML = STACK.map(g => `<div class="sgroup reveal"><h3>${esc(T('stack.' + g.key))}</h3>${chips(g.items)}</div>`).join('');
 
     // процесс
-    $('#stepList').innerHTML = T['process.steps'].map((s, i) => `<li class="reveal"><i>${i + 1}</i><div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div></li>`).join('');
+    $('#stepList').innerHTML = T('process.steps').map(([h, t], i) => `<li class="reveal"><i>${i + 1}</i><h3>${esc(h)}</h3><p>${esc(t)}</p></li>`).join('');
+
+    // почему мы
+    $('#whyList').innerHTML = T('why').map(([h, t]) => `<div class="card reveal"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('');
 
     // команда
-    $('#teamList').innerHTML = T['team.roles'].map((r, i) => `<div class="role reveal"><div class="ico">${['{ }', '▭', '&lt;/&gt;', '✦'][i]}</div><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('');
+    $('#roleList').innerHTML = T('team.roles').map(([h, t]) => `<div class="role reveal"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('');
 
-    observe();
+    // контакты
+    const mail = $('#mailBtn');
+    if (CONTACT_EMAIL) { mail.hidden = false; mail.href = 'mailto:' + CONTACT_EMAIL; }
+    reveal();
   }
 
-  let io;
-  function observe() {
-    if (!('IntersectionObserver' in window)) { $$('.reveal').forEach(e => e.classList.add('in')); return; }
-    io = io || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-    $$('.reveal:not(.in)').forEach(e => io.observe(e));
-  }
-
-  function setLang(l) { localStorage.setItem('zb-lang', l); render(l); history.replaceState(null, '', '?lang=' + l + location.hash); }
-
-  $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
-  $('#year').textContent = new Date().getFullYear();
-  render(detect());
-
-  // шапка с тенью при прокрутке
-  const top = $('#top');
-  const onScroll = () => top.classList.toggle('scrolled', scrollY > 8);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  initCommon(render);
+  render();
+  const copy = $('#copyBtn');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('@' + IG_HANDLE); copy.textContent = '@' + IG_HANDLE + ' ✓'; } catch (e) { copy.textContent = '@' + IG_HANDLE; }
+    setTimeout(() => { copy.textContent = T('contact.copy'); }, 1800);
+  });
 })();
