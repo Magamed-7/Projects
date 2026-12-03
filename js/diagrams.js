@@ -95,6 +95,60 @@ const DIAGRAMS = {
       ['ai', 'llm', '', true], ['bank', 'fx', '', true], ['loan', 'db'],
     ],
   },
+
+  unicontrol: {
+    w: 1000, h: 400,
+    nodes: [
+      ['client', 40, 30, 240, 58, 'React + TypeScript', 'Vite · TanStack Query · TG/RU/EN', 'client'],
+      ['api', 340, 30, 320, 58, 'Django REST Framework', 'JWT · roles · faculty scopes · audit', 'svc'],
+      ['docs', 720, 30, 240, 58, 'OpenAPI', 'drf-spectacular', 'gold'],
+      ['db', 40, 170, 220, 62, 'PostgreSQL', '95+ tables', 'db'],
+      ['redis', 290, 170, 180, 62, 'Redis', 'cache · throttling', 'db'],
+      ['worker', 520, 170, 250, 62, 'Background worker', 'job queue · process_jobs', 'svc'],
+      ['adapters', 800, 170, 170, 62, 'Adapters', 'payments · notify (stubs)', 'ext'],
+      ['rep', 520, 300, 250, 58, 'Exports', 'CSV · XLSX · PDF', 'gold'],
+    ],
+    edges: [
+      ['client', 'api'], ['api', 'docs'], ['api', 'db'], ['api', 'redis'], ['api', 'worker', 'DB queue'],
+      ['worker', 'rep'], ['worker', 'adapters', '', true],
+    ],
+  },
+
+  stayhub: {
+    w: 1000, h: 400,
+    nodes: [
+      ['client', 40, 30, 240, 58, 'HTML / CSS / JS', 'hash router · hotels · flights', 'client'],
+      ['api', 340, 30, 320, 58, 'FastAPI', 'JWT · Argon2 · roles', 'svc'],
+      ['ai', 720, 30, 240, 58, 'AI assistant', 'Groq LLM API', 'ext'],
+      ['pg', 40, 170, 220, 62, 'PostgreSQL', 'SQLAlchemy 2.0 · Alembic', 'db'],
+      ['cache', 290, 170, 180, 62, 'Cache', 'in-memory or Redis', 'db'],
+      ['svc', 520, 170, 250, 62, 'Services', 'hotels · flights · bookings', 'svc'],
+      ['mcp', 800, 170, 170, 62, 'MCP server', '12 tools', 'gold'],
+      ['pay', 520, 300, 250, 58, 'Payments', 'study imitation', 'warn'],
+    ],
+    edges: [
+      ['client', 'api'], ['api', 'ai', '', true], ['api', 'pg'], ['api', 'cache'], ['api', 'svc'],
+      ['api', 'mcp'], ['mcp', 'svc'], ['svc', 'pay', '', true],
+    ],
+  },
+
+  tajikistan3d: {
+    w: 1000, h: 400,
+    nodes: [
+      ['client', 40, 30, 260, 58, 'React + Three.js', 'R3F · MapLibre · Vite', 'client'],
+      ['api', 360, 30, 300, 58, 'Django REST API v1', 'read-only · OpenAPI · cache', 'svc'],
+      ['cms', 720, 30, 240, 58, 'Django admin CMS', 'tg / ru / en · eras · hotspots', 'gold'],
+      ['worker', 40, 170, 220, 62, 'Web Worker', 'terrain meshing', 'svc'],
+      ['pg', 290, 170, 180, 62, 'PostgreSQL', 'landmarks · stories', 'db'],
+      ['media', 520, 170, 220, 62, 'Media', 'GLB models · images', 'db'],
+      ['open', 780, 170, 190, 62, 'Open data', 'terrain · OSM', 'ext'],
+      ['ci', 520, 300, 250, 58, 'GitHub Actions', 'tests · build', 'gold'],
+    ],
+    edges: [
+      ['client', 'api'], ['client', 'worker'], ['api', 'pg'], ['cms', 'pg'], ['cms', 'media'],
+      ['client', 'open', '', true],
+    ],
+  },
 };
 
 function renderDiagram(id) {
