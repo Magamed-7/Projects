@@ -72,6 +72,7 @@
     reveal();
   }
 
+
   initCommon(render);
   render();
   const copy = $('#copyBtn');
