@@ -41,6 +41,16 @@
       </article>`;
     }).join('');
 
+    // ИИ в проектах
+    $('#aiList').innerHTML = AI_ITEMS.map((it, i) => {
+      const t = T('ai.cards')[i], c = T('cases')[it.id];
+      return `<article class="aicard reveal">
+        <a class="aishot" href="${href(it.id)}" tabindex="-1" aria-hidden="true">${frame(it.shot, c.title.toLowerCase() + ' · local build', t[0], i > 1)}</a>
+        <div class="tags"><span class="tag">${esc(c.title)}</span><span class="tag alt">${esc(c.industry)}</span></div>
+        <h3>${esc(t[0])}</h3><p>${esc(t[1])}</p>
+        <a class="more-link" href="${href(it.id)}">${esc(T('ai.open'))}</a></article>`;
+    }).join('');
+
     // услуги
     $('#serviceList').innerHTML = T('services').map(([h, t], i) => `<div class="card reveal"><div class="num">0${i + 1}</div><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('');
 

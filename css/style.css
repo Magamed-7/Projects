@@ -244,3 +244,15 @@ h2{font-size:clamp(1.8rem,3.6vw,2.6rem);letter-spacing:-.02em;font-weight:740;li
   .facts li{margin-right:12px;padding-right:12px}
   .case{padding-top:90px}
 }
+
+/* ---------- ИИ ---------- */
+.aigrid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.aicard{padding:22px;border-radius:20px;background:var(--surface);border:1px solid var(--line);transition:transform .3s,box-shadow .3s,border-color .3s}
+.aicard:hover{transform:translateY(-4px);box-shadow:var(--card-shadow);border-color:color-mix(in srgb,var(--emerald) 45%,var(--line))}
+.aishot{display:block;margin-bottom:18px}
+.aishot .frame{box-shadow:none}
+.aicard .tags{margin-bottom:10px}
+.aicard h3{font-size:1.3rem;letter-spacing:-.01em;margin-bottom:8px}
+.aicard p{color:var(--muted);font-size:15.5px}
+.tag.alt{background:var(--surface2);color:var(--muted)}
+@media (max-width:1000px){.aigrid{grid-template-columns:1fr}}
