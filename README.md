@@ -1,6 +1,6 @@
 # ZarByte — portfolio
 
-A lightweight, dependency-free portfolio site: five projects with case studies and architecture diagrams, stack, process and team. Three languages: Русский · English · Тоҷикӣ.
+A lightweight, dependency-free portfolio site: eight projects with case studies and architecture diagrams, stack, process and team. Three languages: Русский · English · Тоҷикӣ.
 
 Plain HTML, CSS and JavaScript. No build step, no frameworks, no external requests, no analytics.
 
